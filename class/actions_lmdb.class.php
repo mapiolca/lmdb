@@ -239,7 +239,7 @@ class ActionsLmdb
 			return 0;
 		}
 		$form = new Form($this->db);
-		$this->resprints = '<div id="lmdb-mailing-date-filter"><span class="opacitymedium">'.$langs->trans('LmdbScheduledMailingSendAt').'</span><br>';
+		$this->resprints = '<div id="lmdb-mailing-date-filter">';
 		foreach (array('start' => 'from', 'end' => 'to') as $bound => $label) {
 			$this->resprints .= '<span class="nowrap">'.$langs->trans($label).' ';
 			$this->resprints .= $form->selectDate($this->mailingListDateRange[$bound] ?: -1, 'search_lmdbscheduled_'.$bound, 0, 0, 1, '', 1, 0, 0, '', '', '', '', 1, '', '', 'tzuserrel');
