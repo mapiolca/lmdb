@@ -173,3 +173,8 @@ Test isolé sous PHP 8.5.7 avec les véritables `DolibarrModules::insert_module_
 | 24.0.4 | `4865620345dcca93e42bad34479d19c850bceea2` | Réussi |
 
 Le checkout local v25 alpha `029a92fb538e90db684dec8b6ba80ee5a6638efd` passe également ce scénario. Il ne s’agit pas d’essais d’instances complètes v20–v25 ; PHP 8.0, MySQL/MariaDB, Multicompany complet et recette navigateur après déploiement du correctif restent non exécutés. Le core v20 produit une dépréciation de signature sous PHP 8.5 ; le scénario réussit. PHPStan niveau 5 / cible PHP 8.0, régression SQL des emailings et non-régressions des attestations et de la disponibilité des envois de factures exécutés.
+
+
+## Regroupement final demandé en 2.1.0
+
+Le 2026-11-28, regroupement demandé de tous les correctifs de la branche dans main sous la version 2.1.0, y compris la migration des anciennes déclarations de hooks et le retrait du libellé au-dessus des filtres. Les mentions de 2.1.1 ci-dessus décrivent la préparation et les ZIP de test antérieurs ; cette release est restée en brouillon après retrait de sa publication. Le paquet 2.1.0 initial était déjà public : son remplacement et celui de son tag nécessitent une autorisation explicite de réécriture. Les diagnostics distants et limites de recette ci-dessus restent inchangés ; aucun nouveau déploiement ERP n’est effectué par ce regroupement.

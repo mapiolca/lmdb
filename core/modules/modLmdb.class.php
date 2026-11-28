@@ -50,7 +50,7 @@ class modLmdb extends DolibarrModules
 		$this->descriptionlong = 'LmdbModuleDescriptionLong';
 		$this->editor_name = 'Les Métiers du Bâtiment';
 		$this->editor_url = 'https://lesmetiersdubatiment.fr';
-		$this->version = '2.1.1';
+		$this->version = '2.1.0';
 		$this->license = 'GPL-3.0-or-later';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'lmdb@lmdb';
