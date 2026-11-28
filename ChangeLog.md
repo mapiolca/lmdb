@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 2.1.1 - 2026-11-28
+
+- Correction de la découverte des extensions de liste lorsque des installations historiques conservent une déclaration de hooks propre à une entité, prioritaire sur la déclaration générale : la colonne des dates programmées, son tri et ses filtres peuvent alors être chargés.
+- Mise à jour : après installation, réactiver LMDB dans chaque entité concernée. Seule l’ancienne déclaration technique de hooks de cette entité est retirée, après enregistrement réussi de la déclaration actuelle ; les programmations, préférences et réglages métier sont conservés.
+- Conflit constaté sur une instance Dolibarr 24.0.4 ; ce défaut dépend de l’historique d’installation et non d’un seuil de version Dolibarr. Validation et limites détaillées dans `test/README.md`.
+
 ## 2.1.0 - 2026-11-28
 
 - Ajout de la colonne « Date et heure d’envoi programmées » dans les listes natives des emailings, avec tri chronologique et filtre de période inclusif appliqués en SQL avant comptage et pagination.

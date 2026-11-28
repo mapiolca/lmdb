@@ -2,7 +2,9 @@
 
 Module externe Dolibarr pour Les Métiers du Bâtiment.
 
-Version courante : **2.1.0**.
+Version courante : **2.1.1**.
+
+Après mise à jour, réactiver LMDB dans chaque entité concernée. Cette étape actualise les extensions natives et retire l’ancienne déclaration technique locale qui peut masquer la colonne des dates d’envoi programmées, même si la page À propos affiche déjà la nouvelle version. Les réglages métier et programmations sont conservés.
 
 ## Compatibilité
 

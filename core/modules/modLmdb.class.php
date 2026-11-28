@@ -50,7 +50,7 @@ class modLmdb extends DolibarrModules
 		$this->descriptionlong = 'LmdbModuleDescriptionLong';
 		$this->editor_name = 'Les Métiers du Bâtiment';
 		$this->editor_url = 'https://lesmetiersdubatiment.fr';
-		$this->version = '2.1.0';
+		$this->version = '2.1.1';
 		$this->license = 'GPL-3.0-or-later';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'lmdb@lmdb';
@@ -249,6 +249,29 @@ class modLmdb extends DolibarrModules
 		$this->cronjobs = $cronjobs;
 
 		return $result;
+	}
+
+	/**
+	 * Register current parts before removing the former entity-local hook override.
+	 * The global hook declaration is otherwise shadowed by older installations.
+	 * @return int Error count (0 if OK)
+	 */
+	public function insert_module_parts()
+	{
+		global $conf;
+
+		$error = parent::insert_module_parts();
+		if ($error !== 0) {
+			return $error;
+		}
+		require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+		if ((int) $conf->entity > 0
+			&& dolibarr_del_const($this->db, $this->const_name.'_HOOKS', (int) $conf->entity) < 0) {
+			$this->error = $this->db->lasterror();
+			return 1;
+		}
+
+		return 0;
 	}
 
 	/**

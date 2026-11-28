@@ -150,3 +150,26 @@ Version du descripteur et du README portée à 2.1.0, entrée de ChangeLog ajout
 Contrôles locaux exécutés sous PHP 8.5.7 : lint des 43 fichiers PHP suivis ; PHPStan niveau 5 / cible PHP 8.0 avec les déclarations du checkout Dolibarr local ; non-régression des traductions FR/EN ; test des emailings avec les vrais gestionnaires de hooks v20 à v24 et SQL isolé ; matrice simulée de l’envoi des factures récurrentes v20 à v25 ; 86 assertions réussies du test des attestations avec classes natives et adaptateur SQLite isolé. Aucune nouvelle recette distante, aucun envoi, aucun déploiement ni effet métier réel pendant la préparation de la release. Les essais du 17 novembre et leurs limites restent rattachés aux révisions alors servies.
 
 L’archive de déploiement est construite à partir des blobs Git du commit de release, avec une seule racine `lmdb/`. Elle conserve les fichiers runtime et la documentation Markdown des validations ; elle exclut les métadonnées Git, les scripts/stubs de test et tous les fichiers non suivis, caches, PDF, captures et données de recette. Son intégrité ZIP, les noms et contenus de chaque entrée ainsi que la version du descripteur sont contrôlés avant publication ; une empreinte SHA-256 est jointe à la release. La PR #9 reste distincte de la publication : la release ne fusionne pas cette PR.
+
+
+## Migration des anciennes déclarations de hooks — 2.1.1
+
+Diagnostic en lecture seule du 2026-11-28 sur l’ERP réel **Dolibarr 24.0.4 / LMDB 2.1.0** : déclaration globale `MAIN_MODULE_LMDB_HOOKS` complète en entité 0, mais ancienne valeur locale limitée à `mailingcard` et `pdfgeneration` dans l’entité concernée. Aucun filtre, payload ni script de la colonne n’était présent dans le DOM. La configuration native charge les constantes par ordre croissant d’entité : la valeur locale masque la valeur globale. Le défaut est lié à l’historique d’installation, pas à une capacité absente avant v25. Aucune configuration ni donnée distante n’a été modifiée pour ce diagnostic.
+
+Le descripteur utilise le point d’extension natif `insert_module_parts()` : enregistrer d’abord les parties actuelles par le parent, puis retirer uniquement la constante technique de hooks de l’entité courante par `dolibarr_del_const()`. La déclaration globale, les autres entités, les paramètres métier, les préférences et les programmations sont conservés. Réactiver LMDB dans chaque entité concernée après installation.
+
+```sh
+php test/module_hooks_upgrade_regression.php /chemin/vers/htdocs 24.0.4
+```
+
+Test isolé sous PHP 8.5.7 avec les véritables `DolibarrModules::insert_module_parts()` et `dolibarr_del_const()` des révisions ci-dessous ; stockage SQLite en mémoire, helpers d’affichage et gestionnaire des hooks de constantes simulés. Reproduction de l’ancienne priorité locale, résolution de tous les hooks après migration, deux entités, réexécution, conservation de zéro et du modèle documentaire, absence de suppression globale, erreurs de création/suppression remontées et déclaration historique conservée si l’enregistrement échoue.
+
+| Sources natives | Révision | Résultat isolé |
+|---|---|---|
+| 20.0.0 | `697bf01970740a3339cd99cf055b4428fc5e051c` | Réussi |
+| 21.0.0 | `fd970b582a4d8c5779a2958a4e9f4fce225cf085` | Réussi |
+| 22.0.0 | `49b9a6d19f3deb6d410c0e9b3310e95be4ea7710` | Réussi |
+| 23.0.0 | `57a1f05d490a7a80944a8232e9c613e6556d2704` | Réussi |
+| 24.0.4 | `4865620345dcca93e42bad34479d19c850bceea2` | Réussi |
+
+Le checkout local v25 alpha `029a92fb538e90db684dec8b6ba80ee5a6638efd` passe également ce scénario. Il ne s’agit pas d’essais d’instances complètes v20–v25 ; PHP 8.0, MySQL/MariaDB, Multicompany complet et recette navigateur après déploiement du correctif restent non exécutés. Le core v20 produit une dépréciation de signature sous PHP 8.5 ; le scénario réussit. PHPStan niveau 5 / cible PHP 8.0, régression SQL des emailings et non-régressions des attestations et de la disponibilité des envois de factures exécutés.
