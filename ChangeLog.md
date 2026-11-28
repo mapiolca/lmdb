@@ -1,5 +1,12 @@
 # ChangeLog
 
+## 2.1.0 - 2026-11-28
+
+- Ajout de la colonne « Date et heure d’envoi programmées » dans les listes natives des emailings, avec tri chronologique et filtre de période inclusif appliqués en SQL avant comptage et pagination.
+- Réutilisation des titres triables, datepickers et préférences natives Dolibarr ; conservation du masquage de la colonne, correction des accents et actualisation du cache du script après déploiement.
+- Mise à jour : recharger ou réactiver LMDB dans chaque entité concernée pour actualiser les contextes de hooks. Les programmations, réglages et données existants sont conservés ; aucun envoi déclenché par la mise à jour.
+- Socle déclaré Dolibarr v20–v25 / PHP 8.0 conservé. Tests isolés avec les gestionnaires de hooks v20–v24 et recette réelle sur develop v25 alpha / PHP 8.3.36 ; les limites, dont l’erreur native du parcours par destinataire, sont détaillées dans `test/README.md` du dépôt.
+
 ## 2.0.0 - 2026-10-24
 
 - Ajout des attestations individuelles de conformité Loi Finance : catalogue préchargé avec les familles 23.0 et 24.0 désactivées, avec périmètre fonctionnel de référence et exclusions à vérifier par l’émetteur (25.0 alpha exclue), avec ajout/édition en modales à pied natif, activation et suppression protégée des entrées inutilisées, messages de validation nommant les champs à compléter, brouillons, validation avec instantané légal, annulation et PDF fiscal à deux volets avec en-têtes documentaires Dolibarr, corps mis en forme et pied natif respectant les réglages ; encadrés d’adresse limités à la première page et périmètres longs répartis entre pages sans grand blanc avant le texte.

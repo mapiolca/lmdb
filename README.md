@@ -2,7 +2,7 @@
 
 Module externe Dolibarr pour Les Métiers du Bâtiment.
 
-Version courante : **2.0.0**.
+Version courante : **2.1.0**.
 
 ## Compatibilité
 
